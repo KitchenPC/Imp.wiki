@@ -28,7 +28,7 @@ Embedded templates are compiled once and cached in memory. Imp is useful when yo
 
 ## Packages and source
 
-- [`KitchenPC.Imp`](https://www.nuget.org/packages/KitchenPC.Imp) targets .NET Standard 2.0.
+- [`KitchenPC.Imp`](https://www.nuget.org/packages/KitchenPC.Imp) supports the actively maintained .NET 8 and .NET 10 LTS releases.
 - The maintained [Imp repository](https://github.com/KitchenPC/Imp) contains the library, unit tests, and sample application.
 - The [Todo sample](https://github.com/KitchenPC/Imp/tree/main/Samples/TodoApp) targets .NET 10 and uses a direct project reference.
 - Imp is available under the [MIT License](https://github.com/KitchenPC/Imp/blob/main/LICENSE).
@@ -39,3 +39,4 @@ Embedded templates are compiled once and cached in memory. Imp is useful when yo
 - [API quick reference](API-Quick-Reference)
 - [Testing and diagnostics](Testing-and-Diagnostics)
 - [Build, package, and contribute](Build-Package-and-Contribute)
+- [Upgrade to Imp 0.2](Upgrade-to-Imp-0.2)

@@ -15,7 +15,7 @@ Root files contain solution/build configuration, README, license, and community 
 
 ## Build and test
 
-Install the .NET 10 SDK, then:
+Install the .NET 8 and .NET 10 SDKs/runtimes, then:
 
 ```bash
 git clone https://github.com/KitchenPC/Imp.git
@@ -39,18 +39,18 @@ dotnet pack src/Imp/Imp.csproj \
   --output artifacts
 ```
 
-Inspect the package before release. It should contain the library, XML documentation, root README, and MIT license. Do not commit `bin`, `obj`, package, or artifact outputs.
+Inspect the package before release. It should contain .NET 8 and .NET 10 library assets, XML documentation, the root README, and the MIT license. It should reference the ASP.NET Core shared framework and contain no ordinary NuGet dependencies. Do not commit `bin`, `obj`, package, or artifact outputs.
 
 ## CI and releases
 
 Pushes and pull requests restore, build, test, and create a prerelease package artifact. Version tags run the NuGet publication workflow. Package versions are immutable:
 
 ```bash
-git tag v0.1.1
-git push origin v0.1.1
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
-Increment the version for every release. Use patch versions for backward-compatible fixes, minor versions for additive features, and major versions for breaking public API/behavior changes.
+The release tag must match the version in `src/Imp/Imp.csproj`. Increment the version for every release. While Imp remains pre-1.0, use a minor version when compatibility requirements change and a patch version for backward-compatible fixes.
 
 ## Contribution guidance
 

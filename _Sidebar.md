@@ -24,5 +24,6 @@
 - [Todo sample](Todo-Sample)
 - [Testing and diagnostics](Testing-and-Diagnostics)
 - [Troubleshooting](Troubleshooting)
+- [Upgrade to Imp 0.2](Upgrade-to-Imp-0.2)
 - [API quick reference](API-Quick-Reference)
 - [Build and contribute](Build-Package-and-Contribute)

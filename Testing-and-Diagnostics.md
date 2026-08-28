@@ -36,9 +36,22 @@ Integration tests are especially valuable because they exercise Kestrel response
 
 ## Logging
 
-Imp uses log4net internally. Configure log4net in the host when route and lifecycle messages are useful. Avoid verbose request logging in production when URLs may contain sensitive query values.
+Imp logs through the standard `Microsoft.Extensions.Logging` abstractions. Configure providers and category levels through the ASP.NET Core host. The category for Imp request and page-creation messages is `Imp.ImpMiddleware`.
 
-ASP.NET Core hosting, static files, authentication, and exception middleware log through the normal Microsoft logging abstractions. Correlate those logs with request IDs.
+For example, `appsettings.json` can enable informational Imp messages while leaving the application's default threshold at warning:
+
+```json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Warning",
+      "Imp.ImpMiddleware": "Information"
+    }
+  }
+}
+```
+
+Avoid verbose request logging in production when URLs may contain sensitive values. Imp logs the request path but not its query string. Correlate framework and application logs with request IDs when diagnosing a request.
 
 ## Development failure strategy
 
@@ -46,4 +59,4 @@ Template compilation errors indicate code/resource mismatch and should fail visi
 
 ## CI checks
 
-The repository workflow restores, builds, tests, packs, and uploads a prerelease NuGet artifact. A documentation/example change should still build the entire solution because embedded resources and project paths are validated at compile/package time.
+The repository workflow installs .NET 8 and .NET 10, restores, builds, runs the multi-targeted unit and Kestrel integration tests, packs, validates package consumers for both target frameworks, and uploads a prerelease NuGet artifact. NuGet restore fails the build when it reports a dependency vulnerability.

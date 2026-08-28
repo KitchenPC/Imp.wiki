@@ -4,7 +4,7 @@ This guide creates a minimal ASP.NET Core application whose `/hello` URL maps to
 
 ## Requirements
 
-- A current .NET SDK and ASP.NET Core application
+- A .NET 8 or .NET 10 SDK and ASP.NET Core application
 - The `KitchenPC.Imp` package
 
 ```bash
@@ -14,6 +14,8 @@ dotnet add package KitchenPC.Imp
 ```
 
 This installs the latest stable package. Pin an explicit version in applications that require reproducible restores.
+
+Imp 0.2 and later uses the ASP.NET Core shared framework rather than carrying obsolete server packages inside the NuGet package. ASP.NET Core Web projects reference that framework automatically.
 
 ## Configure the middleware
 
