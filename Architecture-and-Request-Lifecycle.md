@@ -27,11 +27,12 @@ For every request reaching Imp:
 3. If the type is missing, `OnNotFound` may return a custom page type; otherwise the configured or built-in 404 page is used.
 4. The page is constructed with `ActivatorUtilities` using `HttpContext.RequestServices`.
 5. `BasePage.Request` is assigned and supported query values are bound to matching properties.
-6. If the page has `[SecurePage]` and an `Authenticate` callback is configured, the callback runs. Returning `false` stops the request.
-7. The global `OnPreRender` callback runs.
-8. The page's `PreRender` method runs.
-9. For `POST`, Imp invokes `IAsyncPostable.PostbackAsync` or `IPostable.Postback`.
-10. A `[PageTemplate]` resource is compiled once per page type and rendered; without the attribute, `BasePage.Render` runs.
+6. Inherited response-header attributes are instantiated through request-scoped DI and applied base-first. See [Response headers](Response-Headers).
+7. If the page has `[SecurePage]` and an `Authenticate` callback is configured, the callback runs. Returning `false` stops the request.
+8. The global `OnPreRender` callback runs.
+9. The page's `PreRender` method runs.
+10. For `POST`, Imp invokes `IAsyncPostable.PostbackAsync` or `IPostable.Postback`.
+11. A `[PageTemplate]` resource is compiled once per page type and rendered; without the attribute, `BasePage.Render` runs.
 
 The order matters. A postback occurs after both pre-render callbacks, and the resulting page is rendered afterward. Design validation messages and response status changes accordingly.
 

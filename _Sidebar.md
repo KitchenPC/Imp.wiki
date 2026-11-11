@@ -15,6 +15,7 @@
 
 - [Forms and antiforgery](Forms-Postbacks-and-Antiforgery)
 - [Dependency injection](Dependency-Injection-and-Lifetimes)
+- [Response headers](Response-Headers)
 - [Authentication and secure pages](Authentication-and-Secure-Pages)
 - [Static assets and CDN paths](Static-Assets-and-CDN-Paths)
 - [Configuration reference](Configuration-Reference)

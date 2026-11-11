@@ -50,3 +50,11 @@ Authentication should establish `HttpContext.User` before Imp runs. Pages and se
 ## Custom fallback pages
 
 `OnNotFound` returns a `Type`, and Imp constructs it through DI just like an ordinary routed page. This makes a single permalink page useful for many database-backed URLs while keeping storage access injectable and testable.
+
+## Response header attributes (0.3.0)
+
+Custom `ResponseHeaderAttribute` subclasses also receive per-request DI activation.
+Provide a declaration constructor and an `[ActivatorUtilitiesConstructor]` overload
+for injected services such as `IHttpContextAccessor`. Header metadata is cached,
+but attribute instances are fresh per request. See [Response headers](Response-Headers)
+for the complete pattern and lifecycle order.

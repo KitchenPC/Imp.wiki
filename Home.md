@@ -40,3 +40,8 @@ Embedded templates are compiled once and cached in memory. Imp is useful when yo
 - [Testing and diagnostics](Testing-and-Diagnostics)
 - [Build, package, and contribute](Build-Package-and-Contribute)
 - [Upgrade to Imp 0.2](Upgrade-to-Imp-0.2)
+
+## New in 0.3.0
+
+[Response header attributes](Response-Headers) declare static page headers and
+support custom inherited policies with request-scoped dependency injection.

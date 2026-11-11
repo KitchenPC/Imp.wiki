@@ -52,3 +52,14 @@
 - `MissingStaticResourceManagerException` — template composition lacks a resource manager.
 
 Treat these as deployment/programming failures rather than user input errors.
+
+## Response headers (0.3.0)
+
+- `[ResponseHeader(name, value)]`: apply a static header to a page class.
+- `ResponseHeader`: common caching, content, navigation, CORS, security, and indexing
+  header constants; see the full list in [Response headers](Response-Headers).
+- `ResponseHeaderAttribute.Apply(HttpResponse)`: override for a custom policy.
+- `ResponseHeaderAttribute(string name)`: protected constructor for custom policies.
+
+Attributes are inherited, instantiated through request DI, and applied before
+authentication callbacks and lifecycle methods. See [Response headers](Response-Headers).
